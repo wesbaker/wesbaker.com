@@ -12,6 +12,13 @@ updates:
       day: "monday"
       time: "06:00"
       timezone: "America/New_York"
+    ignore:
+      # @astrojs/check still requires TypeScript 5 or 6. Remove when it supports 7.
+      - dependency-name: "typescript"
+        versions: [">=7.0.0 <8.0.0"]
+      # Astro’s Vite currently declares Sass 1 as its supported peer range.
+      - dependency-name: "sass"
+        versions: [">=2.0.0 <3.0.0"]
     labels:
       - "dependencies"
 
